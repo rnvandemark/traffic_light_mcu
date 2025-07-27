@@ -1,7 +1,6 @@
 #include <micro_ros_arduino.h>
 
 #include <example_interfaces/msg/u_int8.h>
-#include <example_interfaces/msg/u_int64.h>
 #include <rcl/rcl.h>
 #include <rcl/error_handling.h>
 #include <rclc/rclc.h>
@@ -14,7 +13,6 @@
 
 #include "wifi_info.h"
 
-#define PUBLISH_HEARTBEAT 0
 #define PUBLISH_LIGHTS_STATE 0
 
 #define SERIAL_BAUD_RATE 9600
@@ -30,7 +28,6 @@
 #define NODE_NAMESPACE "traffic_light"
 #define NODE_NAME "mcu"
 
-#define TOPIC_NAME_HEARTBEAT "~/heartbeat"
 #define TOPIC_NAME_LIGHTS_STATE "~/lights_state"
 #define TOPIC_NAME_SET_LIGHTS_STATE "~/set_lights_state"
 #define TOPIC_NAME_BRING_DOWN "~/bring_down"
@@ -47,11 +44,6 @@ rclc_support_t support;
 rcl_allocator_t allocator;
 rcl_node_t node;
 rclc_executor_t executor;
-
-#if PUBLISH_HEARTBEAT
-rcl_publisher_t heartbeat_publisher;
-example_interfaces__msg__UInt64 heartbeat_msg;
-#endif
 
 #if PUBLISH_LIGHTS_STATE
 rcl_publisher_t lights_state_publisher;
@@ -166,20 +158,6 @@ void create_ros_entities()
   );
   delay(1000);
 
-#if PUBLISH_HEARTBEAT
-  strict_error_check(
-    "init heartbeat publisher",
-    3,
-    rclc_publisher_init_best_effort(
-      &heartbeat_publisher,
-      &node,
-      ROSIDL_GET_MSG_TYPE_SUPPORT(example_interfaces, msg, UInt64),
-      TOPIC_NAME_HEARTBEAT
-    )
-  );
-  delay(1000);
-#endif
-
 #if PUBLISH_LIGHTS_STATE
   strict_error_check(
     "init lights state publisher",
@@ -258,10 +236,6 @@ void create_ros_entities()
     8
   );
 
-#if PUBLISH_HEARTBEAT
-  heartbeat_msg.data = 0;
-#endif
-
   digitalWrite(PIN_CONNECTION_STATUS, HIGH);
   Serial.println("Finished creating entities!");
 }
@@ -276,9 +250,6 @@ void destroy_ros_entities()
   //rcl_subscription_fini(&bring_down_sub, &node);
   rcl_subscription_fini(&set_lights_sub, &node);
 
-#if PUBLISH_HEARTBEAT
-  rcl_publisher_fini(&heartbeat_publisher, &node);
-#endif
 #if PUBLISH_LIGHTS_STATE
   rcl_publisher_fini(&lights_state_publisher, &node);
 #endif
@@ -364,12 +335,4 @@ void loop()
     9,
     false
   );
-
-#if PUBLISH_HEARTBEAT
-  soft_error_check(
-    "publish heartbeat",
-    rcl_publish(&heartbeat_publisher, &heartbeat_msg, NULL)
-  );
-  heartbeat_msg.data++;
-#endif
 }
