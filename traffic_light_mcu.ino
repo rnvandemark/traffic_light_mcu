@@ -133,7 +133,7 @@ void do_until_success(
         digitalWrite(PIN_ERROR, HIGH);
         delay(200);
         digitalWrite(PIN_ERROR, LOW);
-        delay(50);
+        delay(100);
       }
 
       delay(d);
