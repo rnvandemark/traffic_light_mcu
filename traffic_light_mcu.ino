@@ -14,10 +14,6 @@
 
 #include "wifi_info.h"
 
-#if !defined(ESP32) && !defined(TARGET_PORTENTA_H7_M7) && !defined(ARDUINO_NANO_RP2040_CONNECT) && !defined(ARDUINO_WIO_TERMINAL)
-  #error This example is only avaible for Arduino Portenta, Arduino Nano RP2040 Connect, ESP32 Dev module and Wio Terminal
-#endif
-
 #define PUBLISH_HEARTBEAT 0
 #define PUBLISH_LIGHTS_STATE 0
 
