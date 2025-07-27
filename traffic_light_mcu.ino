@@ -1,6 +1,10 @@
 #include <micro_ros_arduino.h>
 
+#define PUBLISH_LIGHTS_STATE 1
+
+#if PUBLISH_LIGHTS_STATE
 #include <example_interfaces/msg/u_int8.h>
+#endif
 #include <rcl/rcl.h>
 #include <rcl/error_handling.h>
 #include <rclc/rclc.h>
@@ -12,8 +16,6 @@
 #include <stdio.h>
 
 #include "wifi_info.h"
-
-#define PUBLISH_LIGHTS_STATE 0
 
 #define SERIAL_BAUD_RATE 9600
 
@@ -47,8 +49,8 @@ rclc_executor_t executor;
 
 #if PUBLISH_LIGHTS_STATE
 rcl_publisher_t lights_state_publisher;
-#endif
 example_interfaces__msg__UInt8 lights_state_msg;
+#endif
 
 //rcl_subscription_t bring_down_sub;
 //std_msgs__msg__Empty bring_down_msg;
