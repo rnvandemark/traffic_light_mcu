@@ -19,7 +19,6 @@
 
 #define SERIAL_BAUD_RATE 9600
 
-//#define LOOP_SLEEP_MS 10
 #define SPIN_MS 50
 
 #define MICROROS_AGENT_IP "192.168.1.160"
@@ -52,8 +51,6 @@ rcl_publisher_t lights_state_publisher;
 example_interfaces__msg__UInt8 lights_state_msg;
 #endif
 
-//rcl_subscription_t bring_down_sub;
-//std_msgs__msg__Empty bring_down_msg;
 
 rcl_subscription_t set_lights_sub;
 example_interfaces__msg__UInt8 set_lights_msg;
@@ -205,24 +202,6 @@ void create_ros_entities()
   );
   delay(1000);
 
-/*
-  do_until_success(
-    "add bring down subscription",
-    [&] ()
-    {
-      return rclc_executor_add_subscription(
-        &executor,
-        &bring_down_sub,
-        &bring_down_msg,
-        &bring_down_callback,
-        ON_NEW_DATA
-      );
-    },
-    7
-  );
-  delay(1000);
-*/
-
   do_until_success(
     "add set lights subscription",
     [&] ()
@@ -249,7 +228,6 @@ void destroy_ros_entities()
     0
   );
 
-  //rcl_subscription_fini(&bring_down_sub, &node);
   rcl_subscription_fini(&set_lights_sub, &node);
 
 #if PUBLISH_LIGHTS_STATE
